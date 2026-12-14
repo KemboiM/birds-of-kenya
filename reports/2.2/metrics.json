@@ -1,0 +1,9 @@
+{
+  "num_classes": 547,
+  "test_images": 7746,
+  "accuracy": 0.6120578363026078,
+  "top5_accuracy": 0.814872192099148,
+  "f1_macro": 0.4929761719215326,
+  "f1_weighted": 0.604226805509869,
+  "misclassified_images": 3005
+}
