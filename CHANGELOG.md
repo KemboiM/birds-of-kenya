@@ -14,6 +14,14 @@ version are in [reports/](reports/).
 - Size fixes for the Common Ostrich and 9 more species whose length and wingspan were
   mixed up.
 
+## 2.2: candidate, not promoted
+
+- Same 547 species and photo lists as 2.1, retrained after the photos and boxes were
+  restored from GBIF. Gives the project a trainable model file again.
+- Accuracy 61.2%, top-5 81.5% on 7,746 test photos; macro F1 49.3%.
+- Six species lost more than 20 points of recall, led by the African Hoopoe, so 2.1 stays
+  in use ([reports/2.2/README.md](reports/2.2/README.md)).
+
 ## 2.1: in use
 
 - 547 species. Trained on the birds boxed in each photo, with the top MobileNetV2 layers

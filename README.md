@@ -26,6 +26,7 @@ offline, and photos are never uploaded.
 | [1.1](reports/1.1/) | 467 | 7,199 | 63.2% | 83.0% | 56.9% | Trained on the boxed birds, top layers fine-tuned |
 | [2.0](reports/2.0/) | 547 | 7,815 | 44.9% | 69.3% | 34.8% | Species with 10+ photos, whole photos, frozen MobileNetV2 |
 | [2.1](reports/2.1/) | 547 | 7,815 | 60.8% | 80.4% | 49.4% | Boxed birds, fine-tuned; in use |
+| [2.2](reports/2.2/) | 547 | 7,746 | 61.2% | 81.5% | 49.3% | Retrained on 2.1's photo lists after the photos were restored; not promoted (hoopoe drop) |
 
 Versions with different species lists are not directly comparable: 2.0 and 2.1 share the same
 547 species and test photos, as do 1.0 and 1.1 (467 species). Training on the boxed birds
