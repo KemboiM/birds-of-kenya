@@ -14,6 +14,16 @@ version are in [reports/](reports/).
 - Size fixes for the Common Ostrich and 9 more species whose length and wingspan were
   mixed up.
 
+## 2.3: in use
+
+- 2.1's photo lists and settings, with the African and Eurasian Hoopoe trained as one
+  label, "Hoopoe" (`--merge Upupa_africana=Upupa_epops`): 546 labels.
+- Accuracy 61.7%, top-5 81.8%, macro F1 50.0% on 7,746 test photos; the merged Hoopoe is
+  right on 78% of its test photos.
+- Promoted with a recorded exception: four labels lost more than 20 points of recall,
+  within the run-to-run variation seen in 2.2 ([reports/2.3/README.md](reports/2.3/README.md)).
+- Birdiie updated to 2.3.
+
 ## 2.2: candidate, not promoted
 
 - Same 547 species and photo lists as 2.1, retrained after the photos and boxes were
@@ -24,7 +34,7 @@ version are in [reports/](reports/).
 - `main.py --merge LABEL=INTO` trains two labels as one, for look-alikes such as the
   African and Eurasian Hoopoe.
 
-## 2.1: in use
+## 2.1
 
 - 547 species. Trained on the birds boxed in each photo, with the top MobileNetV2 layers
   fine-tuned.
