@@ -183,7 +183,7 @@ def _read_voc_boxes(xml_path):
 
 
 def prepare_crop_dataset(data_root, split_from, img_size=(224, 224), batch_size=32,
-                         max_boxes=5, pad=0.10, seed=42, exclude=()):
+                         max_boxes=5, pad=0.10, seed=42, exclude=(), merge=None):
     """Train on the annotated birds instead of whole photos.
 
     Uses the photo split of an earlier version (splits/
@@ -194,11 +194,20 @@ def prepare_crop_dataset(data_root, split_from, img_size=(224, 224), batch_size=
                  would otherwise dominate); test: only the largest box, so test
                  results are one prediction per photo.
     A photo without boxes is used whole. Photos listed in `exclude` are skipped.
+    `merge` maps a label to the label it is trained as, e.g. {"Upupa_africana": "Upupa_epops"}.
     """
     labels_path = os.path.join("model", "configs_and_labels", f"birds_label_list_{split_from}.txt")
     with open(labels_path) as f:
         class_names = [l.strip() for l in f if l.strip()]
+    merge = dict(merge or {})
+    for src, dst in merge.items():
+        if src not in class_names or dst not in class_names:
+            raise ValueError(f"--merge {src}={dst}: both must be in {labels_path}")
+    class_names = [c for c in class_names if c not in merge]
     index = {c: i for i, c in enumerate(class_names)}
+    index.update({src: index[dst] for src, dst in merge.items()})
+    if merge:
+        print("  Merged labels: " + ", ".join(f"{s} -> {d}" for s, d in merge.items()))
     exclude = set(exclude)
 
     files, boxes_out, stats = {}, {}, {"boxes": 0, "whole_photo": 0, "excluded": 0}
@@ -213,7 +222,8 @@ def prepare_crop_dataset(data_root, split_from, img_size=(224, 224), batch_size=
                     continue
                 photo = os.path.join(data_root, rel)
                 stem = os.path.splitext(os.path.basename(rel))[0]
-                found, size = _read_voc_boxes(os.path.join(data_root, "annotations", species, stem + ".xml"))
+                folder = os.path.basename(os.path.dirname(rel))   # annotations follow the photo's folder
+                found, size = _read_voc_boxes(os.path.join(data_root, "annotations", folder, stem + ".xml"))
                 keep = found[:1] if split == "test" else found[:max_boxes]
                 if not keep:
                     paths.append(photo); labels.append(index[species]); boxes.append([0.0, 0.0, 1.0, 1.0])

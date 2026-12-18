@@ -520,7 +520,6 @@ Turdus_pelios
 Turdus_tephronotus
 Turtur_chalcospilos
 Turtur_tympanistria
-Upupa_africana
 Upupa_epops
 Uraeginthus_bengalus
 Uraeginthus_cyanocephalus

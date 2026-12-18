@@ -53,6 +53,8 @@ def parse_args():
                    help='with --from-annotations: reuse this version\'s train/val/test photo split')
     p.add_argument('--exclude', default=None,
                    help='CSV with an "image" column of photos to leave out (e.g. non-bird images)')
+    p.add_argument('--merge', nargs='*', default=[], metavar='LABEL=INTO',
+                   help='with --from-annotations: train LABEL as INTO, e.g. Upupa_africana=Upupa_epops')
     p.add_argument('--copy-correct', action='store_true',
                    help='also copy correctly classified test images into correct/')
     p.add_argument('--no-pretrained', action='store_true',
@@ -91,7 +93,8 @@ def main():
     if args.from_annotations:
         splits = prepare_crop_dataset(args.data_root, args.split_from,
                                       img_size=(args.img_size, args.img_size),
-                                      batch_size=args.batch_size, exclude=exclude)
+                                      batch_size=args.batch_size, exclude=exclude,
+                                      merge=dict(m.split('=', 1) for m in args.merge))
     else:
         if exclude:
             print(f"  Leaving out {len(exclude)} photos listed in {args.exclude}")
